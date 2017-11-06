@@ -90,6 +90,8 @@ Create the tideways footer.php file.
 
 ## Configure Apache
 
+Update the VirtualHost definition for xhprof.
+
     # xhprof VirtualHost definition
 
     <VirtualHost *:80>
@@ -104,6 +106,9 @@ Create the tideways footer.php file.
         Require all granted
     </Directory>
 
+
+Update the VirtualHost definition for phpIPAM.
+
     # phpIPAM VirtualHost definition
 
     <VirtualHost *:80>
@@ -111,8 +116,8 @@ Create the tideways footer.php file.
         DocumentRoot /var/www/phpipam
 
         # Add the lines below to your existing phpIPAM VirtualHosts section.
-        php_value auto_prepend_file /var/www/html/xhprof/header.php
-        php_value auto_append_file  /var/www/html/xhprof/footer.php
+        **php_value auto_prepend_file /var/www/html/xhprof/header.php**
+        **php_value auto_append_file  /var/www/html/xhprof/footer.php**
     </VirtualHost>
 
     <Directory "/var/www/phpipam">
