@@ -3,8 +3,7 @@
 
 This guide details the steps required to install and configure phpIPAM php profiling using the tideways php module and xhprof web interface. 
 
-   
-## Install tideways
+## Install tideways php module
 
 Follow the tideways installation instructions https://github.com/tideways/php-profiler-extension/blob/master/README.md
 
@@ -20,9 +19,4 @@ Follow the tideways installation instructions https://github.com/tideways/php-pr
     make
     sudo make install
 
-## tideways php module installation
-
-
-
-
-## Configuration
+## Configure xhprof
