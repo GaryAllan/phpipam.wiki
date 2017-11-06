@@ -87,3 +87,5 @@ Create the tideways footer.php file.
         echo '<a href="'. $profiler_url .'" target="_blank">Profiler output</a>';
     }
     EOF
+
+## Configure Apache
