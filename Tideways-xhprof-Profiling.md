@@ -18,5 +18,13 @@ Follow the tideways installation instructions https://github.com/tideways/php-pr
     ./configure
     make
     sudo make install
+  
+    sudo tee /etc/php.d/90-tideways.ini <<EOF
+    ; Enable tideways extension module
+    extension=tideways.so
+
+    tideways.auto_prepend_library=0
+    EOF
+
 
 ## Configure xhprof
