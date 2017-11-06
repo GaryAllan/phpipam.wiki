@@ -7,11 +7,17 @@ This guide details the steps required to install and configure phpIPAM php profi
 
 Follow the tideways installation instructions https://github.com/tideways/php-profiler-extension/blob/master/README.md
 
+Update Ubuntu.
+
     sudo apt-get update
     sudo apt-get upgrade
 
+Install pre-requisite software packages.
+
     sudo apt-get install php-dev git nano
     sudo apt-get install libcurl4-openssl-dev libpcre3-dev
+
+Download, configure and install the tideways php extension.
 
     cd ~
     git clone https://github.com/tideways/php-profiler-extension.git tideways
@@ -21,6 +27,8 @@ Follow the tideways installation instructions https://github.com/tideways/php-pr
     make
     sudo make install
   
+Configure php to load the tideways php extension.
+
     sudo tee /etc/php/7.0/mods-available/tideways.ini <<EOF
     ; Enable tideways extension module
     extension=tideways.so
