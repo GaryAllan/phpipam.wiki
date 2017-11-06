@@ -41,5 +41,20 @@ Configure php to load the tideways php extension.
     cd /etc/php/7.0/cli/conf.d
     sudo ln -s /etc/php/7.0/mods-available/tideways.ini 90-tideways.ini
 
+Verify the tideways php module is loading.
 
+    php -m | grep tideways
+    
 ## Configure xhprof
+
+Download the xhprof software.
+
+    cd ~
+    git clone https://github.com/phacility/xhprof.git xhprof
+
+Copy the Web GUI files into the web
+
+    cd ~/xhprof
+    sudo mkdir /var/xhprof
+    sudo cp -r ~/xhprof/xhprof_html/ /var/www/xhprof/
+    sudo cp -r ~/xhprof/xhprof_lib/  /var/www/xhprof/
