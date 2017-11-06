@@ -54,7 +54,33 @@ Download the xhprof software.
 
 Copy the Web GUI files into the web
 
-    cd ~/xhprof
     sudo mkdir /var/xhprof
     sudo cp -r ~/xhprof/xhprof_html/ /var/www/xhprof/
     sudo cp -r ~/xhprof/xhprof_lib/  /var/www/xhprof/
+
+    sudo tee /var/www/xhprof/header.php <<EOF
+    <?php 
+
+    if ( extension_loaded('tideways') ) {
+	include_once dirname(__FILE__) . '/xhprof_lib/utils/xhprof_lib.php';
+	include_once dirname(__FILE__) . '/xhprof_lib/utils/xhprof_runs.php';
+	tideways_enable(TIDEWAYS_FLAGS_MEMORY);
+    }
+    EOF
+
+
+    sudo tee /var/www/xhprof/footer.php <<EOF
+    <?php
+    if ( extension_loaded('tideways') ) {
+
+        $url = 'http://xhprof/index.php';
+        $namespace  = preg_replace('/\..*/', '', $_SERVER['HTTP_HOST']);
+
+        $xhprof_data = tideways_disable();
+        $xhprof_runs = new XHProfRuns_Default();
+        $run_id = $xhprof_runs->save_run($xhprof_data, $namespace);
+
+        $profiler_url = sprintf('%s?run=%s&amp;source=%s', $url, $run_id, $namespace);
+        echo '<a href="'. $profiler_url .'" target="_blank">Profiler output</a>';
+    }
+    EOF
