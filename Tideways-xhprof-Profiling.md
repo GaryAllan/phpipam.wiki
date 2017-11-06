@@ -52,13 +52,13 @@ Download the xhprof software.
     cd ~
     git clone https://github.com/phacility/xhprof.git xhprof
 
-Copy the Web GUI files into the web
+Copy the Web GUI files into the /var/www/xhprof folder.
 
     sudo mkdir /var/xhprof
     sudo cp -r ~/xhprof/xhprof_html/ /var/www/xhprof/
     sudo cp -r ~/xhprof/xhprof_lib/  /var/www/xhprof/
 
-Create a tideways header.php file.
+Create the tideways header.php file.
 
     sudo tee /var/www/xhprof/header.php <<EOF
     <?php 
@@ -70,7 +70,7 @@ Create a tideways header.php file.
     }
     EOF
 
-Create a tideways footer.php file.
+Create the tideways footer.php file.
 
     sudo tee /var/www/xhprof/footer.php <<EOF
     <?php
