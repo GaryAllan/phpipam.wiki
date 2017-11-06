@@ -58,6 +58,8 @@ Copy the Web GUI files into the web
     sudo cp -r ~/xhprof/xhprof_html/ /var/www/xhprof/
     sudo cp -r ~/xhprof/xhprof_lib/  /var/www/xhprof/
 
+Create a tideways header.php file.
+
     sudo tee /var/www/xhprof/header.php <<EOF
     <?php 
 
@@ -68,6 +70,7 @@ Copy the Web GUI files into the web
     }
     EOF
 
+Create a tideways footer.php file.
 
     sudo tee /var/www/xhprof/footer.php <<EOF
     <?php
