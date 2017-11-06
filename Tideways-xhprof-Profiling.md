@@ -64,9 +64,9 @@ Create the tideways header.php file.
     <?php 
 
     if ( extension_loaded('tideways') ) {
-	include_once dirname(__FILE__) . '/xhprof_lib/utils/xhprof_lib.php';
-	include_once dirname(__FILE__) . '/xhprof_lib/utils/xhprof_runs.php';
-	tideways_enable(TIDEWAYS_FLAGS_MEMORY);
+        include_once dirname(__FILE__) . '/xhprof_lib/utils/xhprof_lib.php';
+        include_once dirname(__FILE__) . '/xhprof_lib/utils/xhprof_runs.php';
+        tideways_enable(TIDEWAYS_FLAGS_MEMORY);
     }
     EOF
 
