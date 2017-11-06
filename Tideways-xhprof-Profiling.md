@@ -90,6 +90,7 @@ Create the tideways footer.php file.
 
 ## Configure Apache
 
+    # xhprof VirtualHost definition
 
     <VirtualHost *:80>
         ServerAdmin admin@example.com
@@ -103,7 +104,7 @@ Create the tideways footer.php file.
         Require all granted
     </Directory>
 
-
+    # phpIPAM VirtualHost definition
 
     <VirtualHost *:80>
         ServerName phpipam
@@ -114,4 +115,8 @@ Create the tideways footer.php file.
         php_value auto_append_file  /var/www/html/xhprof/footer.php
     </VirtualHost>
 
-    
+    <Directory "/var/www/phpipam">
+        AllowOverride All
+        # Allow open access:
+        Require all granted
+    </Directory>
