@@ -47,7 +47,7 @@ Verify the tideways php module is loading.
     
 ## Configure xhprof
 
-Download the xhprof software.
+Download the xhprof software. We are only interested in the WebGUI folders.
 
     cd ~
     git clone https://github.com/phacility/xhprof.git xhprof
@@ -89,3 +89,16 @@ Create the tideways footer.php file.
     EOF
 
 ## Configure Apache
+
+
+VirtualHost *:80>
+    ServerAdmin admin@example.com
+    ServerName xhprof
+    DocumentRoot /var/www/html/xhprof/xhprof_html
+</VirtualHost>
+
+<Directory "/var/www/html/xhprof/xhprof_html">
+    AllowOverride All
+    # Allow open access:
+    Require all granted
+</Directory>
