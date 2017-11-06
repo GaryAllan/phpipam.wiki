@@ -9,7 +9,7 @@ Follow the tideways installation instructions https://github.com/tideways/php-pr
 
     sudo apt-get install php
     sudo apt-get install nano git
-    sudo apt-get install install libcurl4-openssl-dev libpcre3-dev
+    sudo apt-get install libcurl4-openssl-dev libpcre3-dev
 
     cd ~
     git clone https://github.com/tideways/php-profiler-extension.git tideways
