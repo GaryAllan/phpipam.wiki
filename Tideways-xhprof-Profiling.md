@@ -116,8 +116,8 @@ Update the VirtualHost definition for phpIPAM.
         DocumentRoot /var/www/phpipam
 
         # Add the lines below to your existing phpIPAM VirtualHosts section.
-        **php_value auto_prepend_file /var/www/html/xhprof/header.php**
-        **php_value auto_append_file  /var/www/html/xhprof/footer.php**
+        php_value auto_prepend_file /var/www/html/xhprof/header.php
+        php_value auto_append_file  /var/www/html/xhprof/footer.php
     </VirtualHost>
 
     <Directory "/var/www/phpipam">
