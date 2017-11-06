@@ -91,14 +91,27 @@ Create the tideways footer.php file.
 ## Configure Apache
 
 
-VirtualHost *:80>
-    ServerAdmin admin@example.com
-    ServerName xhprof
-    DocumentRoot /var/www/html/xhprof/xhprof_html
-</VirtualHost>
+    <VirtualHost *:80>
+        ServerAdmin admin@example.com
+        ServerName xhprof
+        DocumentRoot /var/www/html/xhprof/xhprof_html
+    </VirtualHost>
 
-<Directory "/var/www/html/xhprof/xhprof_html">
-    AllowOverride All
-    # Allow open access:
-    Require all granted
-</Directory>
+    <Directory "/var/www/html/xhprof/xhprof_html">
+        AllowOverride All
+        # Allow open access:
+        Require all granted
+    </Directory>
+
+
+
+    <VirtualHost *:80>
+        ServerName phpipam
+        DocumentRoot /var/www/phpipam
+
+        # Add the lines below to your existing phpIPAM VirtualHosts section.
+        php_value auto_prepend_file /var/www/html/xhprof/header.php
+        php_value auto_append_file  /var/www/html/xhprof/footer.php
+    </VirtualHost>
+
+    
