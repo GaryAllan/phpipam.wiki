@@ -19,7 +19,7 @@ Install pre-requisite software packages.
     sudo apt-get install php php-cli php-dev php-gd php-ldap php-mcrypt php-json php-gettext php-mbstring php-mysql
     sudo apt-get install libapache2-mod-php
     sudo apt-get install mariadb-server
-    sudo apt-get install git nano 
+    sudo apt-get install git nano graphviz
     sudo apt-get install libcurl4-openssl-dev libpcre3-dev
 
 Download and install the phpIPAM git repository.
@@ -166,7 +166,7 @@ Delete the default website and enable the phpIPAM and xhprof sites.
     cd /etc/apache2/sites-enabled/
     sudo rm 000-default.conf
     sudo ln -s /etc/apache2/sites-available/phpipam.conf 000-phpipam.conf
-    sudo ln -s /etc/apache2/sites-available/xhprof.conf 0011-xhprof.conf
+    sudo ln -s /etc/apache2/sites-available/xhprof.conf  001-xhprof.conf
 
 Enable mod-rewrite.
 
