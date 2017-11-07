@@ -94,7 +94,7 @@ Create the tideways footer.php file.
 
 ## Configure Apache
 
-Update the /etc/hosts file _sudo nano /etc/hosts_
+Update the /etc/hosts file by running "sudo nano /etc/hosts" and add the following lines.
 
     127.0.0.1       phpipam
     127.0.0.1       xhprof
