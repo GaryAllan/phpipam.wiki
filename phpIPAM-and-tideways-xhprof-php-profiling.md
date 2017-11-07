@@ -7,21 +7,36 @@ This guide details the steps required to install and configure phpIPAM php profi
 * The environment is Ubuntu 16.04 LTS (x64) desktop.
 * Apache/PHP/MySQL are installed locally using Apache virtual hosts (127.0.0.1).
 
-## Install tideways php module
+## Install and configure phpIPAM and the tideways php module
 
-Follow the tideways installation instructions https://github.com/tideways/php-profiler-extension/blob/master/README.md
-
-Update Ubuntu.
+Update Ubuntu 14.04 LTS.
 
     sudo apt-get update
     sudo apt-get upgrade
 
 Install pre-requisite software packages.
-
-    sudo apt-get install php-dev git nano
+  
+    sudo apt-get install php php-cli php-dev php-gd php-ldap php-mcrypt php-json php-gettext php-mbstring
+    sudo apt-get install libapache2-mod-php
+    sudo apt-get install mariadb-server
+    sudo apt-get install git nano 
     sudo apt-get install libcurl4-openssl-dev libpcre3-dev
 
-Download, configure and install the tideways php extension.
+Download and install the phpIPAM git repository.
+
+    cd ~
+    git clone https://github.com/phpipam/phpipam.git
+    cd phpipam
+    git submodule update --init --recursive
+    sudo ln -s /var/www/phpipam ~/phpipam
+
+Copy and edit the config.php file.
+    
+    cd ~/phpipam
+    cp config.dist.php config.php
+    nano config.php
+
+Download, configure and install the tideways php extension repository.
 
     cd ~
     git clone https://github.com/tideways/php-profiler-extension.git tideways
