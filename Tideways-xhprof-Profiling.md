@@ -54,7 +54,7 @@ Download the xhprof software. We are only interested in the WebGUI folders.
 
 Copy the Web GUI files into the /var/www/xhprof folder.
 
-    sudo mkdir /var/xhprof
+    sudo mkdir /var/www/xhprof
     sudo cp -r ~/xhprof/xhprof_html/ /var/www/xhprof/
     sudo cp -r ~/xhprof/xhprof_lib/  /var/www/xhprof/
 
@@ -90,7 +90,7 @@ Create the tideways footer.php file.
 
 ## Configure Apache
 
-Update the VirtualHost definition for xhprof.
+Create the VirtualHost definition for xhprof.
 
     # xhprof VirtualHost definition
 
@@ -105,7 +105,6 @@ Update the VirtualHost definition for xhprof.
         # Allow open access:
         Require all granted
     </Directory>
-
 
 Update the VirtualHost definition for phpIPAM.
 
