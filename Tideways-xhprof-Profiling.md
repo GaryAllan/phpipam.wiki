@@ -139,3 +139,7 @@ Example....
         # Allow open access:
         Require all granted
     </Directory>
+
+Restart Apache.
+
+    apachectl graceful
