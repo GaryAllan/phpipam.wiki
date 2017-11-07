@@ -1,5 +1,4 @@
-
-# phpIPAM Tideways/xhprof Profiling
+# Introduction
 
 This guide details the steps required to install and configure phpIPAM php profiling using the tideways php profiling module and xhprof web interface. This guide is based on the following assumptions.
 
