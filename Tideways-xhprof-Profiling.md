@@ -1,7 +1,12 @@
 
 # phpIPAM Tideways/xhprof Profiling
 
-This guide details the steps required to install and configure phpIPAM php profiling using the tideways php module and xhprof web interface. 
+This guide details the steps required to install and configure phpIPAM php profiling using the tideways php module and xhprof web interface. This guide is based on the following assumptions.
+
+* Installation is on a development server/VM using a copy of a production database.
+* phpIPAM and tideways web GUI are installed locally (127.0.0.1).
+* The environment is Ubuntu 17.04 LTS (x64) desktop.
+
 
 ## Install tideways php module
 
