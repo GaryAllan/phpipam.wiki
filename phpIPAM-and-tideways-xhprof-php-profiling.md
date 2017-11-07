@@ -175,3 +175,9 @@ Enable mod-rewrite.
 Restart Apache.
 
     sudo apachectl graceful
+
+## Verify profiling is active
+
+Open http://phpipam in firefox. If profiling is active the "Profiler output" links is visible.
+
+
