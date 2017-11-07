@@ -45,7 +45,7 @@ Configure php to load the tideways php extension.
     cd /etc/php/7.0/cli/conf.d
     sudo ln -s /etc/php/7.0/mods-available/tideways.ini 90-tideways.ini
 
-Verify the tideways php module is loading.
+Verify that the tideways php module is successfully loading.
 
     php -m | grep tideways
     
