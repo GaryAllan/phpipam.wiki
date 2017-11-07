@@ -135,10 +135,10 @@ Create the VirtualHost definition for xhprof.
     <VirtualHost *:80>
         ServerAdmin admin@example.com
         ServerName xhprof
-        DocumentRoot /var/www/html/xhprof/xhprof_html
+        DocumentRoot /var/www/xhprof/xhprof_html
     </VirtualHost>
 
-    <Directory "/var/www/html/xhprof/xhprof_html">
+    <Directory "/var/www/xhprof/xhprof_html">
         AllowOverride All
         # Allow open access:
         Require all granted
@@ -153,8 +153,8 @@ Configure the VirtualHost definition for phpIPAM.
     <VirtualHost *:80>
         ServerName phpipam
         DocumentRoot /var/www/phpipam
-        php_value auto_prepend_file /var/www/html/xhprof/header.php
-        php_value auto_append_file  /var/www/html/xhprof/footer.php
+        php_value auto_prepend_file /var/www/xhprof/header.php
+        php_value auto_append_file  /var/www/xhprof/footer.php
     </VirtualHost>
 
     <Directory "/var/www/phpipam">
@@ -164,6 +164,13 @@ Configure the VirtualHost definition for phpIPAM.
     </Directory>
     EOF
 
+Delete the default website and enable the phpIPAM and xhprof sites.
+
+    cd /etc/apache2/sites-enabled/
+    sudo rm 000-default.conf
+    sudo ln -s /etc/apache2/sites-available/phpipam.conf 000-phpipam.conf
+    sudo ln -s /etc/apache2/sites-available/xhprof.conf 0011-xhprof.conf
+
 Restart Apache.
 
-    apachectl graceful
+    sudo apachectl graceful
