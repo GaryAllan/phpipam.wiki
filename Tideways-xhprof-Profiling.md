@@ -94,6 +94,11 @@ Create the tideways footer.php file.
 
 ## Configure Apache
 
+Update the /etc/hosts file _sudo nano /etc/hosts_
+
+    127.0.0.1       phpipam
+    127.0.0.1       xhprof
+  
 Create the VirtualHost definition for xhprof.
 
     # xhprof VirtualHost definition
