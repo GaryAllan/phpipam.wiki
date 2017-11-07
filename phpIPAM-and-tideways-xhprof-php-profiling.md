@@ -16,7 +16,7 @@ Update Ubuntu 14.04 LTS.
 
 Install pre-requisite software packages.
   
-    sudo apt-get install php php-cli php-dev php-gd php-ldap php-mcrypt php-json php-gettext php-mbstring
+    sudo apt-get install php php-cli php-dev php-gd php-ldap php-mcrypt php-json php-gettext php-mbstring php-mysql
     sudo apt-get install libapache2-mod-php
     sudo apt-get install mariadb-server
     sudo apt-get install git nano 
@@ -92,19 +92,17 @@ Copy the Web GUI files into the /var/www/xhprof folder.
 
 Create the tideways header.php file.
 
-    sudo tee /var/www/xhprof/header.php <<EOF
-    <?php 
-
+    sudo nano /var/www/xhprof/header.php
+    <?php
     if ( extension_loaded('tideways') ) {
         include_once dirname(__FILE__) . '/xhprof_lib/utils/xhprof_lib.php';
         include_once dirname(__FILE__) . '/xhprof_lib/utils/xhprof_runs.php';
         tideways_enable(TIDEWAYS_FLAGS_MEMORY);
     }
-    EOF
 
 Create the tideways footer.php file.
 
-    sudo tee /var/www/xhprof/footer.php <<EOF
+    sudo nano /var/www/xhprof/footer.php
     <?php
     if ( extension_loaded('tideways') ) {
 
@@ -118,7 +116,6 @@ Create the tideways footer.php file.
         $profiler_url = sprintf('%s?run=%s&amp;source=%s', $url, $run_id, $namespace);
         echo '<a href="'. $profiler_url .'" target="_blank">Profiler output</a>';
     }
-    EOF
 
 ## Configure Apache
 
@@ -171,6 +168,11 @@ Delete the default website and enable the phpIPAM and xhprof sites.
     sudo ln -s /etc/apache2/sites-available/phpipam.conf 000-phpipam.conf
     sudo ln -s /etc/apache2/sites-available/xhprof.conf 0011-xhprof.conf
 
+Enable mod-rewrite.
+
+    cd /etc/apache2/mods-enabled/
+    sudo ln -s /etc/apache2/mods-available/rewrite.load
+    
 Restart Apache.
 
     sudo apachectl graceful
