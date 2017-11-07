@@ -109,13 +109,19 @@ Update the VirtualHost definition for xhprof.
 
 Update the VirtualHost definition for phpIPAM.
 
+    # Add the lines below to your existing phpIPAM VirtualHosts section.
+    php_value auto_prepend_file /var/www/html/xhprof/header.php
+    php_value auto_append_file  /var/www/html/xhprof/footer.php
+
+Example....
+
     # phpIPAM VirtualHost definition
 
     <VirtualHost *:80>
         ServerName phpipam
         DocumentRoot /var/www/phpipam
 
-        # Add the lines below to your existing phpIPAM VirtualHosts section.
+        # INSERT TWO LINES BELOW
         php_value auto_prepend_file /var/www/html/xhprof/header.php
         php_value auto_append_file  /var/www/html/xhprof/footer.php
     </VirtualHost>
