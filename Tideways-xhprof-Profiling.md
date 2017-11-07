@@ -23,7 +23,7 @@ Download, configure and install the tideways php extension.
     git clone https://github.com/tideways/php-profiler-extension.git tideways
     cd ~/tideways
     phpize
-    ./configure
+    ./configure --with-php-config=/usr/bin/php-config
     make
     sudo make install
   
