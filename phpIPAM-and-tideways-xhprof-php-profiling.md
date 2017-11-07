@@ -28,9 +28,22 @@ Download and install the phpIPAM git repository.
     git clone https://github.com/phpipam/phpipam.git
     cd phpipam
     git submodule update --init --recursive
-    sudo ln -s /var/www/phpipam ~/phpipam
+    sudo ln -s ~/phpipam /var/www/phpipam
 
-Copy and edit the config.php file.
+Create the MySQL database
+
+    sudo mysql
+    MariaDB [(none)]> CREATE DATABASE phpipam;
+    MariaDB [(none)]> GRANT ALL PRIVILEGES ON phpipam.* TO 'phpipam'@'localhost' IDENTIFIED BY 'phpipamadmin';
+    MariaDB [(none)]> FLUSH PRIVILEGES;
+
+Import the DB SCHEMA.
+
+    cd ~/phpipam
+    mysql -u phpipam -p phpipam <db/SCHEMA.sql 
+    Enter password: phpipamadmin
+
+Copy and edit the phpIPAM config.php file as required...
     
     cd ~/phpipam
     cp config.dist.php config.php
@@ -60,7 +73,7 @@ Configure php to load the tideways php extension.
     cd /etc/php/7.0/cli/conf.d
     sudo ln -s /etc/php/7.0/mods-available/tideways.ini 90-tideways.ini
 
-Verify that the tideways php module is successfully loading.
+Verify that the tideways php module is successfully installed.
 
     php -m | grep tideways
     
@@ -116,6 +129,7 @@ Update the /etc/hosts file by running "sudo nano /etc/hosts" and add the followi
   
 Create the VirtualHost definition for xhprof.
 
+    sudo tee /etc/apache2/sites-available/xhprof.conf <<EOF
     # xhprof VirtualHost definition
 
     <VirtualHost *:80>
@@ -129,22 +143,16 @@ Create the VirtualHost definition for xhprof.
         # Allow open access:
         Require all granted
     </Directory>
+    EOF
 
-Update the VirtualHost definition for phpIPAM.
+Configure the VirtualHost definition for phpIPAM.
 
-    # Add the lines below to your existing phpIPAM VirtualHosts section.
-    php_value auto_prepend_file /var/www/html/xhprof/header.php
-    php_value auto_append_file  /var/www/html/xhprof/footer.php
-
-Example....
-
+    sudo tee /etc/apache2/sites-available/phpipam.conf <<EOF
     # phpIPAM VirtualHost definition
 
     <VirtualHost *:80>
         ServerName phpipam
         DocumentRoot /var/www/phpipam
-
-        # INSERT TWO LINES BELOW
         php_value auto_prepend_file /var/www/html/xhprof/header.php
         php_value auto_append_file  /var/www/html/xhprof/footer.php
     </VirtualHost>
@@ -154,6 +162,7 @@ Example....
         # Allow open access:
         Require all granted
     </Directory>
+    EOF
 
 Restart Apache.
 
